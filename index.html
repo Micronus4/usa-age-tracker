@@ -1,22 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>4th of July Countdown</title>
-    <style>
-        body {
-            font-family: 'Franklin Gothic Medium', 'Franklin Gothic', 'ITC Franklin Gothic', 'Arial Black', 'Segoe UI', sans-serif;
-            background-color: #0b111e; 
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-            color: #f8fafc;
-            overflow: hidden;
-            position: relative;
-        }
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4th of July Countdown</title>
+<link rel="icon" type="image/png" sizes="128x128" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAECklEQVR4nO2dMXLbMBBFV5ncRHXcqUuO4LOkyz1yFh0hmTTulNp1juEUDhSIBEiABCVi/3szbiQI9BiPiwUWos0AQJfDPS7y9vb26R7X8cbhcPi9+TW26JQB34YthGgqQG7gv3z+ejEz+/Hze/zabH817Vv3/e3Pr9k+tub59eUp9XpLEZoIkBr4MOiB+A8etcn2WdN+i773IEBMSoYWInxc8+HEwF9K7j6o53w8XW+oIEP4+68R4cPSDw4G//LvB+7A+Xi6xEKsybkWCZAYfHgALSSoygHiiyxJ7EgCtyPOEWqmhGIBUoPvmd4EMFsmQVESWBvyh1l2y7t3y75jnl9fitvuiIuZXRPEEglqc4BR2B+Seq+m/aP6dkRVdJ4VILr73Yd9R1zMyhLDSQEY/K4pkiArwCDpu3lvai5NvVfT/lF9e2ZKguwqIHxIIeNP4ShfeDLLrwqSEUB98J0xORWsqgWY+d0IUmEUAeLEby4MrlnC9dK3E7JRYHUE8Mr5eHr0r9CU3MbWTQTgJI9/hmOcWwZezObnxjVLuF769kJcOYy5WQaS/f+nx2LQHKFYFC8JFx8IAR9cI8Dc3b+Xit29qoEeI4DZOAoURYC9VOyoBraHKUAcBBCnSIC9VOyoBranOAlUQyUJZCs4Q6dnAqsZCdBrxY5q4DImc4BeKnZUA5fDKkAcBBBnUoBeKnZUA5fDMjCD47ygvhYAfineB9hLxe5e1UBvR8ICw/0NqoHiMAWIgwDiUA0Uh2VgBpVqIFOAOFQDC9t7hWpgQXvPMAWIgwDijFYBFj0PqKd5unXfjqeFm1UAy8AMKgIwBYhDNVAcqoHiMAWIgwDiUA0Uh2VgBsf5At8NLEHlTCDVwML2XqEaWNDeM6wCxEEAcfhuYEF7z7AMzMChUJAAAcRBAHEQQJzJM4HgEpJA+A8CiIMA4iCAOAggDgKIgwDiIIA4oyNhXs/CwTuLnhMIfkEAcRBAHAQQBwHEQQBxEEAcBBAHAcRBAHFGW8Eq/zIV3iECiIMA4iCAOAggDgKIgwDiIIA4HAkTgyNhcAMCiIMA4iCAOFcBwgMDwlOkwB/DJ4SZEQHkQQBxkgIwDfgjN6Y3AsRzA/hkOMZMAeIcUi/yyDh3jLL/ABFAnKQAkSkkg/2TvfvNyiIAEvTL7NhlBWBF4IepsZyMAEwFXTMZ+gOzUwASdEnR4JvVrwKQYP9UjVGRAAOTkGC/XMemNIdLbgTliDaI7Hw8sUm0I+K9/poEvkqAACLsh6UDH1i0ExhfiMrh41g7+GYLI0AgjgRmRIN7Mbzp1uzZrBIgMBTBDBlak4q0LTbrmggQSIlghgxLyU2vLXdpmwoQyIkA69hie34TAYYgxDKoxwDAtvwFTJP2mzvtRboAAAAASUVORK5CYII=">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAECklEQVR4nO2dMXLbMBBFV5ncRHXcqUuO4LOkyz1yFh0hmTTulNp1juEUDhSIBEiABCVi/3szbiQI9BiPiwUWos0AQJfDPS7y9vb26R7X8cbhcPi9+TW26JQB34YthGgqQG7gv3z+ejEz+/Hze/zabH817Vv3/e3Pr9k+tub59eUp9XpLEZoIkBr4MOiB+A8etcn2WdN+i773IEBMSoYWInxc8+HEwF9K7j6o53w8XW+oIEP4+68R4cPSDw4G//LvB+7A+Xi6xEKsybkWCZAYfHgALSSoygHiiyxJ7EgCtyPOEWqmhGIBUoPvmd4EMFsmQVESWBvyh1l2y7t3y75jnl9fitvuiIuZXRPEEglqc4BR2B+Seq+m/aP6dkRVdJ4VILr73Yd9R1zMyhLDSQEY/K4pkiArwCDpu3lvai5NvVfT/lF9e2ZKguwqIHxIIeNP4ShfeDLLrwqSEUB98J0xORWsqgWY+d0IUmEUAeLEby4MrlnC9dK3E7JRYHUE8Mr5eHr0r9CU3MbWTQTgJI9/hmOcWwZezObnxjVLuF769kJcOYy5WQaS/f+nx2LQHKFYFC8JFx8IAR9cI8Dc3b+Xit29qoEeI4DZOAoURYC9VOyoBraHKUAcBBCnSIC9VOyoBranOAlUQyUJZCs4Q6dnAqsZCdBrxY5q4DImc4BeKnZUA5fDKkAcBBBnUoBeKnZUA5fDMjCD47ygvhYAfineB9hLxe5e1UBvR8ICw/0NqoHiMAWIgwDiUA0Uh2VgBpVqIFOAOFQDC9t7hWpgQXvPMAWIgwDijFYBFj0PqKd5unXfjqeFm1UAy8AMKgIwBYhDNVAcqoHiMAWIgwDiUA0Uh2VgBsf5At8NLEHlTCDVwML2XqEaWNDeM6wCxEEAcfhuYEF7z7AMzMChUJAAAcRBAHEQQJzJM4HgEpJA+A8CiIMA4iCAOAggDgKIgwDiIIA4oyNhXs/CwTuLnhMIfkEAcRBAHAQQBwHEQQBxEEAcBBAHAcRBAHFGW8Eq/zIV3iECiIMA4iCAOAggDgKIgwDiIIA4HAkTgyNhcAMCiIMA4iCAOFcBwgMDwlOkwB/DJ4SZEQHkQQBxkgIwDfgjN6Y3AsRzA/hkOMZMAeIcUi/yyDh3jLL/ABFAnKQAkSkkg/2TvfvNyiIAEvTL7NhlBWBF4IepsZyMAEwFXTMZ+gOzUwASdEnR4JvVrwKQYP9UjVGRAAOTkGC/XMemNIdLbgTliDaI7Hw8sUm0I+K9/poEvkqAACLsh6UDH1i0ExhfiMrh41g7+GYLI0AgjgRmRIN7Mbzp1uzZrBIgMBTBDBlak4q0LTbrmggQSIlghgxLyU2vLXdpmwoQyIkA69hie34TAYYgxDKoxwDAtvwFTJP2mzvtRboAAAAASUVORK5CYII=">
+<style>
+body {
+font-family: 'Franklin Gothic Medium', 'Franklin Gothic', 'ITC Franklin Gothic', 'Arial Black', 'Segoe UI', sans-serif;
+background-color: #0b111e;
+display: flex;
+justify-content: center;
+align-items: center;
+min-height: 100dvh;
+margin: 0;
+padding: 20px;
+box-sizing: border-box;
+color: #f8fafc;
+overflow: hidden;
+position: relative;
+}
         
         /* Enhanced Card Design with modern layout structure */
         .card {
